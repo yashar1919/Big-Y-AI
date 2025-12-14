@@ -71,7 +71,18 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
             {isError ? (
               <p className="m-0 font-medium">Error: {message.text}</p>
             ) : (
-              <ReactMarkdown>{message.text}</ReactMarkdown>
+              <div className="whitespace-pre-wrap wrap-break-word">
+                <ReactMarkdown
+                  components={{
+                    p: ({ children }) => (
+                      <div className="mb-2 last:mb-0">{children}</div>
+                    ),
+                  }}
+                  skipHtml={true}
+                >
+                  {message.text}
+                </ReactMarkdown>
+              </div>
             )}
           </div>
 

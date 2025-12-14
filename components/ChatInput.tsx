@@ -25,8 +25,10 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isLoading }) => {
 
   const handleSubmit = (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (input.trim() && !isLoading) {
-      onSend(input.trim());
+    // Trim only leading/trailing whitespace, preserve internal line breaks
+    const trimmedInput = input.trim();
+    if (trimmedInput && !isLoading) {
+      onSend(trimmedInput);
       setInput("");
       // Reset height
       if (textareaRef.current) {
