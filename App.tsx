@@ -89,16 +89,16 @@ const App: React.FC = () => {
           fullText += chunk;
           setMessages((prev) =>
             prev.map((msg) =>
-              msg.id === modelMsgId ? { ...msg, text: fullText } : msg
-            )
+              msg.id === modelMsgId ? { ...msg, text: fullText } : msg,
+            ),
           );
         }
 
         // 4. Finalize
         setMessages((prev) =>
           prev.map((msg) =>
-            msg.id === modelMsgId ? { ...msg, isStreaming: false } : msg
-          )
+            msg.id === modelMsgId ? { ...msg, isStreaming: false } : msg,
+          ),
         );
       } catch (error) {
         console.error("Chat Error:", error);
@@ -112,14 +112,14 @@ const App: React.FC = () => {
                   isStreaming: false,
                   error: true,
                 }
-              : msg
-          )
+              : msg,
+          ),
         );
       } finally {
         setIsLoading(false);
       }
     },
-    [isLoading]
+    [isLoading],
   );
 
   const emptyBgColor = colors.bg.primary;
@@ -166,6 +166,19 @@ const App: React.FC = () => {
 
       <ChatInput onSend={handleSend} isLoading={isLoading} />
 
+      {/* Footer */}
+      <footer
+        className={`${colors.bg.secondary} ${colors.border} border-t py-2 px-4`}
+      >
+        <div className="max-w-4xl mx-auto text-center">
+          <p className={`text-xs ${colors.text.tertiary}`}>
+            Made with ❤️ by{" "}
+            <span className={`font-semibold ${colors.text.secondary}`}>
+              Univision Studio
+            </span>
+          </p>
+        </div>
+      </footer>
       <ConfirmModal
         isOpen={showClearModal}
         title="Clear Conversation"

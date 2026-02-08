@@ -230,6 +230,12 @@ For issues or questions:
 - Icons by [lucide-react](https://lucide.dev)
 - AI powered by [Google Gemini](https://ai.google.dev)
 
+## 👥 Development
+
+**Developed by Univision Studio**
+
+This application is proudly created and maintained by Univision Studio, delivering modern AI-powered solutions.
+
 ---
 
-**Made with ❤️ for the AI community**
+**Made with ❤️ by Univision Studio**
